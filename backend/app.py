@@ -1,4 +1,7 @@
 
+import os
+from pathlib import Path
+
 from flask import (
     Flask,
     render_template,
@@ -8,11 +11,23 @@ from flask import (
     flash
 )
 
-from database import get_db_connection
+from dotenv import load_dotenv
+from backend.database import get_db_connection
 
+# Load environment variables from backend/.env
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(env_path)
+
+
+# Create Flask application
 app = Flask(__name__)
 
-app.secret_key = "student-management-secret-key"
+
+# Secure Flask configuration
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("FLASK_SECRET_KEY is missing from environment variables")
 
 
 # Home route
@@ -20,9 +35,11 @@ app.secret_key = "student-management-secret-key"
 def home():
     return render_template("index.html")
 
-# student route
+
+# Display all students
 @app.route("/students")
 def students():
+
     connection = get_db_connection()
 
     if connection is None:
@@ -88,7 +105,6 @@ def add_student():
         cursor = None
 
         try:
-
             cursor = connection.cursor()
 
             query = """
@@ -110,21 +126,20 @@ def add_student():
             )
 
             cursor.execute(query, values)
-
             connection.commit()
 
             flash("Student registered successfully!", "success")
 
         except Exception as e:
-
             connection.rollback()
-
             print("Error:", e)
 
-            flash("Could not register student. Check for duplicate ID or email.", "error")
+            flash(
+                "Could not register student. Check for duplicate ID or email.",
+                "error"
+            )
 
         finally:
-
             if cursor is not None:
                 cursor.close()
 
@@ -136,4 +151,6 @@ def add_student():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    debug_mode = os.getenv("FLASK_DEBUG", "false").lower() == "true"
+
+    app.run(debug=debug_mode)
