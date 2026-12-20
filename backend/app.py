@@ -13,7 +13,6 @@ from flask import (
 
 from dotenv import load_dotenv
 from backend.database import get_db_connection
-
 # Load environment variables from backend/.env
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(env_path)
