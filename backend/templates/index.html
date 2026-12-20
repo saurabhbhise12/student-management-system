@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>StudentMS</h2>
+
+            <p class="sidebar-subtitle">Management System</p>
+
+            <nav>
+                <a href="{{ url_for('home') }}" class="active">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('students') }}">
+                    Students
+                </a>
+
+                <a href="{{ url_for('add_student') }}">
+                    Add Student
+                </a>
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to Student Management System</p>
+                </div>
+
+                <div class="admin-profile">
+                    Admin
+                </div>
+            </header>
+
+
+            <!-- Statistics Cards -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <h2>250</h2>
+                    <p>Registered students</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Courses</h3>
+                    <h2>12</h2>
+                    <p>Available courses</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Departments</h3>
+                    <h2>8</h2>
+                    <p>Active departments</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>New Admissions</h3>
+                    <h2>35</h2>
+                    <p>Recent admissions</p>
+                </div>
+
+            </section>
+
+
+            <!-- Recent Students -->
+            <section class="students-section">
+
+                <div class="section-header">
+                    <h2>Recent Students</h2>
+
+                    <a href="{{ url_for('students') }}">
+                        View All
+                    </a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>STU001</td>
+                                <td>Rahul Sharma</td>
+                                <td>rahul@gmail.com</td>
+                                <td>BCA</td>
+                                <td><span class="status">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>STU002</td>
+                                <td>Priya Patil</td>
+                                <td>priya@gmail.com</td>
+                                <td>BSc</td>
+                                <td><span class="status">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>STU003</td>
+                                <td>Amit Verma</td>
+                                <td>amit@gmail.com</td>
+                                <td>MCA</td>
+                                <td><span class="status">Active</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer>
+                Student Management System © 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
